@@ -1,5 +1,16 @@
 ### CompBuffManager
-#### AddBuff
+#### AddBuff(Buff buff)
+This is only way to add buff to ThingWithComp.
+```cs
+NegativeRecoilWeaponBuff tempBuff= weaponBuffManager.FindWithName(prop.gunBuffName) as NegativeRecoilWeaponBuff;
+if(tempBuff==null)
+{
+	tempBuff= new NegativeRecoilWeaponBuff(prop.gunBuffName, prop.gunMaxLevel, prop.gunDuration, prop.gunAddtional, EquipmentSource, EquipmentSource);
+	weaponBuffManager.AddBuff(tempBuff);
+}
+else
+{   ...   }
+```
 #### RemoveBuff
 #### Tick
 ### Buff
