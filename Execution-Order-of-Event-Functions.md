@@ -1,6 +1,6 @@
 ### CompBuffManager
 #### AddBuff(Buff buff)
-This is only way to add buff to ThingWithComp.
+This is only way to add buff to ThingWithComp. Recommend initialization before adding.
 ```cs
 NegativeRecoilWeaponBuff tempBuff= weaponBuffManager.FindWithName(prop.gunBuffName) as NegativeRecoilWeaponBuff;
 if(tempBuff==null)
