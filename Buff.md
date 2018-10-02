@@ -17,6 +17,7 @@ uniqueId는 각 개체의 고유한 ID값입니다. 고유 이름이 같더라�
 위에 대한 예시는 다음과 같습니다. 
 
 **암흑사제가 부여한 버프**  
+```
 name: 고통  
 Level: 1   
 uniqueName: spell_shadow_shadowwordpain  
@@ -31,12 +32,14 @@ name: 고통
 Level: 1  
 uniqueName: spell_shadow_shadowwordpain  
 uniqueID: spell_shadow_shadowwordpain_3  
-
+```
 **흑마법사가 부여한 버프**  
+```
 name: 고통  
 Level: 5  
 uniqueName: spell_shadow_curseofsargeras  
-uniqueID: spell_shadow_curseofsargeras_1  
+uniqueID: spell_shadow_curseofsargeras_1
+```
 
 위 모든 버프들은 게임내에서 **고통**이라는 이름으로 번역될 것입니다. (name)  
 암흑사제의 버프와 흑마법사가 부여한 버프는 서로 다른 유형의 버프이기 때문에 이는 이름이 다릅니다. (uniqueName)  
@@ -47,7 +50,7 @@ uniqueID: spell_shadow_curseofsargeras_1
 
 
 ### def
-공통적으로 해당 버프를 정의하는 정의데이터를 링크합니다. 반드시 사용할 필요는 없으며 사용한다면 해당 def를 통해 동일한 정보를 공유하기 편합니다.  
+공통적으로 해당 버프를 정의하는 정의데이터를 링크합니다. 반드시 사용할 필요는 없으며 사용한다면 해당 def를 통해 동일한 정보를 공유하기 편합니다. def에 대한것은 해당 페이지에서 확인이 가능합니다.  
 
 ### caster
 caster는 버프를 부여하는 주체입니다. 어떤 행위를 통해 버프가 부여될 때 그 버프를 부여하는 ThingWithComp을 가리킵니다. 만약 ThingWithComp가 아니라면 따로 작성하지는 않습니다.  
@@ -62,13 +65,15 @@ owner는 버프를 부여받은 대상입니다. 버프의 효과가 적용되�
 나를 제외한 주변의 대상들에게 전기 피해를 주는 버프를 디자인 한다면, 여기서 효과의 적용대상은 범위 탐색을 통해 얻어진 대상들이지만 owner는 이 버프를 소유하고 있는 소지자입니다.  
 
 
-### max Level
-이 이상 현재레벨은 오를 수 없다.
+### maxLevel
+maxLevel 이상 현재레벨은 오를 수 없습니다.  
+
 ### 현재 레벨
-해당 버프의 현재 레벨. 이를 통해 중첩 효과를 나타낼 수 있다. 
+해당 버프의 현재 레벨. 이를 통해 중첩 효과 혹은 해당 버프의 강력함을 나타낼 수 있습니다.  
 
 ### duration
-버프가 유지되는 시간이다. 지속 시간
+버프가 유지될 수 있는 최대 시간입니다.  
+ 
 ### 남은 시간  
 버프가 만료까지 진행된 시간이다. 남은 시간이 아니다. 남은시간이 틱에 의해 증가하여 지속시간에 도달하면 버프는 소멸한다.(기본적으로)
 
