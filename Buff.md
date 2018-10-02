@@ -15,23 +15,31 @@ uniqueId는 각 개체의 고유한 ID값입니다. 고유 이름이 같더라�
 
 위에 대한 예시는 다음과 같습니다. 
 
-#### NegativeRecoilMod  
-* 이름: 향상된 조준
-* 고유 이름: NegativeRecoilBuff
-* 고유 아이디: NegativeRecoilBuff_1
+**암흑사제가 부여한 버프**  
+name: 고통  
+Level: 1  
+uniqueName: spell_shadow_shadowwordpain
+uniqueID: spell_shadow_shadowwordpain_1
+name: 고통
+Level: 1
+uniqueName: spell_shadow_shadowwordpain  
+uniqueID: spell_shadow_shadowwordpain_2  
+name: 고통  
+Level: 1  
+uniqueName: spell_shadow_shadowwordpain  
+uniqueID: spell_shadow_shadowwordpain_3  
 
-#### EnhancedAimMod
-* 이름: 향상된 조준
-* 고유 이름: EnhancedAimMod
-* 고유 아이디: EnhancedAimMod_1
+**흑마법사가 부여한 버프**  
+name: 고통  
+Level: 5  
+uniqueName: spell_shadow_curseofsargeras  
+uniqueID: spell_shadow_curseofsargeras_1  
 
-* 이름: 향상된 조준
-* 고유 이름: EnhancedAimMod
-* 고유 아이디: EnhancedAimMod_2
+위 모든 버프들은 게임내에서 ``고통``이라는 이름으로 번역될 것입니다.   
+암흑사제의 버프와 흑마법사가 부여한 버프는 서로 다른 유형의 버프이기 때문에 이는 이름이 다릅니다.  
 
-* 이름: 향상된 조준
-* 고유 이름: EnhancedAimMod
-* 고유 아이디: EnhancedAimMod_3
+암흑 사제의 고통은 같은 유형의 버프이지만 서로 중첩되지 않고 각각의 유지시간과 반복주기를 갖습니다. 
+
 
 #### def
 공통적으로 사용될 정의. 
