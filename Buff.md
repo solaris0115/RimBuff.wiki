@@ -6,6 +6,31 @@ Buff는 아래와 같은 구조를 갖는다.
 #### uniqueName
 해당 버프의 고유 이름이다. 고유이름이 같다면 같은 유형의 버프로 간주된다.  
 
+#### uniqueId
+각 버프의 고유 ID.같은 고유이름의 버프라 하더라도 중첩이 되지 않는다면 각기 다른 고유 아이디를 갖을 수 있다.  
+
+위의 3가지에 대해 다음과 같이 예를 보여줄 수 있다.  
+1개의 개체가 다음과 같이 버프를 갖고 있을 수 있다.  
+#### NegativeRecoilMod  
+* 이름: 향상된 조준
+* 고유 이름: NegativeRecoilBuff
+* 고유 아이디: NegativeRecoilBuff_1
+
+#### EnhancedAimMod
+* 이름: 향상된 조준
+* 고유 이름: EnhancedAimMod
+* 고유 아이디: EnhancedAimMod_1
+
+* 이름: 향상된 조준
+* 고유 이름: EnhancedAimMod
+* 고유 아이디: EnhancedAimMod_2
+
+* 이름: 향상된 조준
+* 고유 이름: EnhancedAimMod
+* 고유 아이디: EnhancedAimMod_3
+
+
+
 #### 정의
 버프가 갖고있는 def. 이것을 통해 공통적인 def를 만들 수 있다.
 정의는 꼭 필요한것은 아니다. 만약 공통적인 버프의 정의를 갖게 한다면 정의를 통해 공유하면 된다.
