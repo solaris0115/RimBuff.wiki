@@ -41,12 +41,9 @@ uniqueName: spell_shadow_curseofsargeras
 uniqueID: spell_shadow_curseofsargeras_1
 ```
 
-위 모든 버프들은 게임내에서 **고통**이라는 이름으로 번역될 것입니다. (name)  
-암흑사제의 버프와 흑마법사가 부여한 버프는 서로 다른 유형의 버프이기 때문에 이는 이름이 다릅니다. (uniqueName)  
-암흑 사제의 고통은 같은 유형의 버프이지만 서로 중첩되지 않고 각각의 유지시간과 반복주기를 갖습니다. (uniqueId)  
-하나의 name  
-2개의 uniqueName  
-4개의 uniqueId  
+* 위 모든 버프들은 게임내에서 **고통**이라는 이름으로 번역될 것입니다. (name)  
+* 암흑사제의 버프와 흑마법사가 부여한 버프는 서로 다른 유형의 버프이기 때문에 이는 이름이 다릅니다. (uniqueName)  
+* 암흑 사제의 고통은 같은 유형의 버프이지만 서로 중첩되지 않고 각각의 유지시간과 반복주기를 갖습니다. (uniqueId)  
 
 
 ### def
