@@ -1,3 +1,7 @@
+먼저 발사 과정을 살펴봅시다.  
+
+림월드에서 대부분의 총기는 **Verb_Shoot.TryCastShot()**를 통해 수행이 됩니다.  
+조준이 완료되면 
 
 ```cs
  public class NegativeRecoilWeaponBuff : Buff
