@@ -1,3 +1,5 @@
+
+
 ```cs
  protected override bool TryCastShot()
         {
