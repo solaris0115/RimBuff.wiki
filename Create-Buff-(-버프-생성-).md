@@ -1,7 +1,49 @@
 먼저 발사 과정을 살펴봅시다.  
 
 림월드에서 대부분의 총기는 **Verb_Shoot.TryCastShot()**를 통해 수행이 됩니다.  
-조준이 완료되면 
+조준이 완료되면 Verb.WarmupComplete()를 통해 **TryCastShot()**가 호출됩니다.  
+기존의 총기 발사 역활을 그대로 하되 추가적으로 네거티브 리코일 버프를 부여할 새로운 Verb_Shoot을 준비해야합니다.  
+
+
+### Verb_Shoot_NegativeRecoil 
+
+```cs
+public class Verb_Shoot_NegativeRecoil : Verb_LaunchProjectile
+    {
+        #region Fields		
+        protected override int ShotsPerBurst
+		{
+			get
+			{
+				return this.verbProps.burstShotCount;
+			}
+        }
+        #endregion
+
+        #region Public Methods
+        public override void WarmupComplete()
+        {
+            base.WarmupComplete();
+            Pawn pawn = currentTarget.Thing as Pawn;
+            if (pawn != null && !pawn.Downed && base.CasterIsPawn && base.CasterPawn.skills != null)
+            {
+                float num = (!pawn.HostileTo(this.caster)) ? 20f : 170f;
+                float num2 = this.verbProps.AdjustedFullCycleTime(this, base.CasterPawn);
+                base.CasterPawn.skills.Learn(SkillDefOf.Shooting, num * num2, false);
+            }
+        }
+        #endregion
+
+        #region Protected Methods
+        protected override bool TryCastShot()
+        {
+            bool flag = base.TryCastShot();
+            if (flag && base.CasterIsPawn)
+            {
+                base.CasterPawn.records.Increment(RecordDefOf.ShotsFired);
+            }
+```
+
 
 ```cs
  public class NegativeRecoilWeaponBuff : Buff
