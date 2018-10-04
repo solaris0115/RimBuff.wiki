@@ -1,4 +1,67 @@
 
+```cs
+ public class NegativeRecoilWeaponBuff : Buff
+    {
+        #region Fields
+        public float additionalGunAccuracy = 1.02f;
+        #endregion
+
+        #region Constructors
+        public NegativeRecoilWeaponBuff() { }
+        public NegativeRecoilWeaponBuff(string uniqueName,int maxLevel,float duration,float additional,ThingWithComps caster,ThingWithComps target)
+        {
+            this.uniqueName = uniqueName;
+            uniqueID = uniqueName + GetHashCode();
+            this.maxLevel = maxLevel;
+            this.duration = GenTicks.SecondsToTicks(duration);
+            this.additionalGunAccuracy = additional;
+            this.caster = caster;
+            this.target = target;
+
+            currentLevel = 1;
+            currentDuration = 0;
+            innerElapseTick = 0;
+        }
+        #endregion
+
+        #region Public Methods
+        public override void AddLevel(int level)
+        {
+            base.AddLevel(level);
+            OnRefresh();
+        }
+        public override void Tick(int interval)
+        {
+            if (duration <= currentDuration)
+            {
+                currentDuration = 0;
+                OnDurationExpire();
+            }
+            currentDuration += interval;
+        }
+        public override void OnRefresh()
+        {
+            currentDuration = 0;
+        }
+        public override void OnDurationExpire()
+        {
+            currentLevel -= 1;
+            OnRefresh();
+            if (currentLevel <= 0)
+            {
+                owner.RemoveBuff(this);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look<float>(ref additionalGunAccuracy, "additionalGunAccuracy");
+        }
+        #endregion
+    }
+```
+
 
 ```cs
  protected override bool TryCastShot()
