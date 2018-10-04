@@ -1,5 +1,5 @@
-먼저 발사 과정을 살펴봅시다.  
-
+먼저 발사 과정을 살펴봅시다.   
+  
 림월드에서 대부분의 총기는 **Verb_Shoot.TryCastShot()**를 통해 수행이 됩니다.  
 조준이 완료되면 Verb.WarmupComplete()를 통해 **TryCastShot()**가 호출됩니다.  
 TryCastShot()가 호출되면 여러 조건검사를 마친뒤 탄환을 생성하여 목표물을 향해 쏩니다.  
