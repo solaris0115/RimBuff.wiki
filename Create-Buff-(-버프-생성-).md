@@ -6,15 +6,16 @@
 
 따라서 기존의 총기 발사 역활을 그대로 하고 추가적으로 네거티브 리코일 버프를 부여할 새로운 Verb_Shoot을 준비해야합니다.  
 
-
 ### Verb_Shoot_NegativeRecoil 
+`Verb_Shoot_NegativeRecoil`에 `Verb_Shoot`을 상속하고 버프를 부여하는 기능을 추가합니다.  
 
 ```cs
-public class Verb_Shoot_NegativeRecoil : Verb_LaunchProjectile
+public class Verb_Shoot_NegativeRecoil : Verb_Shoot
 {
+    //발사 트리거
     protected override bool TryCastShot()
     { 
-        base.TryCastShot();
+        base.TryCastShot();//기본 기능
     }
 }
 ```
