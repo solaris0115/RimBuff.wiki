@@ -21,6 +21,27 @@ public class Verb_Shoot_NegativeRecoil : Verb_Shoot
 ```
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```cs
  public class NegativeRecoilWeaponBuff : Buff
     {
